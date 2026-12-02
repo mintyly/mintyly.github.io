@@ -404,6 +404,19 @@ body.nav-collapsed #bonsai-window {
   color: var(--text-color);
 }
 
+.lastfm-fallback {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-size: 0.9rem;
+  line-height: 1.35;
+}
+
+.lastfm-fallback-link {
+  align-self: flex-start;
+  color: var(--accent);
+}
+
 /* Now sits outside/above .lastfm-now-playing-box, not inside its padding. */
 .lastfm-now-playing {
   display: inline-block;

@@ -6,10 +6,33 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   const user = root.dataset.user;
   const apiKey = root.dataset.apiKey;
+  const profileUrl = root.dataset.profileUrl || `https://www.last.fm/user/${encodeURIComponent(user)}`;
+
+  function notifyLoaded() {
+    window.dispatchEvent(new CustomEvent('lastfm:loaded'));
+  }
+
+  function renderProfileFallback() {
+    const fallback = document.createElement('div');
+    fallback.className = 'lastfm-fallback';
+
+    const message = document.createElement('span');
+    message.textContent = 'Live listening is available on my Last.fm profile.';
+
+    const link = document.createElement('a');
+    link.className = 'lastfm-fallback-link';
+    link.href = profileUrl;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = 'View recent tracks on Last.fm';
+
+    fallback.append(message, link);
+    root.replaceChildren(fallback);
+    notifyLoaded();
+  }
 
   if (!apiKey) {
-    root.textContent = 'Last.fm API key not set.';
-    window.dispatchEvent(new CustomEvent('lastfm:loaded'));
+    renderProfileFallback();
     return;
   }
 
@@ -49,13 +72,17 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   try {
     const res = await fetch(url);
-    if (!res.ok) throw new Error(`Last.fm API error: ${res.status}`);
     const data = await res.json();
+
+    if (!res.ok || data?.error) {
+      throw new Error(data?.message || `Last.fm API error: ${res.status}`);
+    }
+
     const tracks = data?.recenttracks?.track ?? [];
 
     if (!tracks.length) {
       root.textContent = 'No recent tracks found.';
-      window.dispatchEvent(new CustomEvent('lastfm:loaded'));
+      notifyLoaded();
       return;
     }
 
@@ -91,9 +118,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     root.replaceChildren(fragment);
-    window.dispatchEvent(new CustomEvent('lastfm:loaded'));
+    notifyLoaded();
   } catch (err) {
-    root.textContent = 'Could not load Last.fm data.';
-    window.dispatchEvent(new CustomEvent('lastfm:loaded'));
+    console.warn('Last.fm recent tracks are unavailable:', err);
+    renderProfileFallback();
   }
 });
