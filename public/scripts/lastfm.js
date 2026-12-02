@@ -17,7 +17,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     fallback.className = 'lastfm-fallback';
 
     const message = document.createElement('span');
-    message.textContent = 'Live listening is available on my Last.fm profile.';
+    message.textContent = 'screw last.fm for paywalling their api key';
 
     const link = document.createElement('a');
     link.className = 'lastfm-fallback-link';
