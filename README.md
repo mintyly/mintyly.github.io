@@ -11,12 +11,12 @@ Built with [Astro](https://astro.build), deployed to GitHub Pages via Actions.
 ├── public/
 │   ├── assets/            # static images/icons referenced directly by URL
 │   └── scripts/
-│       ├── sidebar.js     # docks the navbar/ame.gif/lastfm.exe beside the main window, or collapses to a mobile toggle
+│       ├── sidebar.js     # docks the navbar/ame.gif/ListenBrainz beside the main window, or collapses to a mobile toggle
 │       ├── windows.js     # drag/close/taskbar behavior for every .window element
-│       └── lastfm.js      # fetches recent tracks from the Last.fm API and renders them
+│       └── listenbrainz.js # shows current and recent listens using the public ListenBrainz API
 ├── src/
 │   ├── assets/            # images processed by Astro's asset pipeline
-│   ├── components/        # Navbar, AmeWindow, LastFmWindow, Welcome, Portfolio, Ctfblog, Writing
+│   ├── components/        # Navbar, AmeWindow, ListenBrainzWindow, Welcome, Portfolio, Ctfblog, Writing
 │   ├── content/            # content collections (welcome, portfolio, ctfblog, writing) + the GitHub writeups loader
 │   ├── layouts/            # Layout.astro, MarkdownPostLayout.astro
 │   ├── pages/              # index, ctfblog(+ slugs, writeups), writing(+ slugs)
@@ -26,7 +26,7 @@ Built with [Astro](https://astro.build), deployed to GitHub Pages via Actions.
 
 ## The window manager
 
-Every page is built out of draggable, closable "windows" (title bar, content, bottom bar) styled like a late-90s desktop OS, plus a taskbar for reopening closed ones. That behavior is entirely client-side (`public/scripts/windows.js` + `sidebar.js`), driven by plain `.window` markup — no framework needed for it. `welcome.txt`, `portfolio.txt`, and each page's main content window are pinned (can't be closed); `nav.exe`, `ame.gif`, and `lastfm.exe` are normal, closeable, draggable windows.
+Every page is built out of draggable, closable "windows" (title bar, content, bottom bar) styled like a late-90s desktop OS, plus a taskbar for reopening closed ones. That behavior is entirely client-side (`public/scripts/windows.js` + `sidebar.js`), driven by plain `.window` markup — no framework needed for it. `welcome.txt`, `portfolio.txt`, and each page's main content window are pinned (can't be closed); `nav.exe`, `ame.gif`, and `ListenBrainz` are normal, closeable, draggable windows.
 
 ## Commands
 

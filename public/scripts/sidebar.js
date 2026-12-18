@@ -3,7 +3,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const toggleButton = document.getElementById('nav-toggle');
   const sideNav = document.getElementById('side-navbar');
   const ameWindow = document.getElementById('ame-window');
-  const lastfmWindow = document.getElementById('lastfm-window');
+  const musicWindow = document.getElementById('music-window');
   const tipWindow = document.getElementById('tip-window');
   const bonsaiWindow = document.getElementById('bonsai-window');
   const mainWindow = document.getElementById('container');
@@ -19,7 +19,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const GAP = 24; // space kept between the main window and the docked navbar
   const EDGE_MARGIN = 16; // space kept between a docked window and the screen edge
   const AME_MIN_WIDTH = 208; // never shrink smaller than this
-  const LASTFM_GAP = 16; // space kept between ame-window and lastfm-window below it
+  const MUSIC_GAP = 16; // space kept between ame-window and music-window below it
   const NAV_MIN_WIDTH = 140; // never shrink smaller than this
   const NAV_MAX_WIDTH = 325; // never grow wider than this (25% more than the original 260)
   // Capped to the right column's own max width (not ame_gif.gif's native
@@ -140,7 +140,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
 
-    // Below the "fits" width, ame.gif/lastfm.exe switch to a CSS-driven mobile
+    // Below the "fits" width, ame.gif/ListenBrainz switch to a CSS-driven mobile
     // layout (see the max-width:1000px block in kangel.css) instead of docking
     // beside the main window - clear any inline styles from a wider viewport
     // so they don't linger and override that CSS after a resize.
@@ -156,7 +156,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Vertical position: default to 15% down the viewport (the original
         // static value), but on a shorter screen (e.g. 1920x1080), shift up
-        // as needed so the ame.gif+lastfm.exe stack actually fits above the
+        // as needed so the ame.gif+ListenBrainz stack actually fits above the
         // taskbar instead of overflowing - never higher than welcome.txt's
         // own top, though.
         const taskbarEl = document.getElementById('window-taskbar');
@@ -166,8 +166,8 @@ document.addEventListener('DOMContentLoaded', () => {
         // aspect ratio), and is unaffected by the float-ame bob animation's
         // transform, unlike getBoundingClientRect().
         const ameHeight = ameWindow.offsetHeight;
-        const lastfmHeight = lastfmWindow ? lastfmWindow.offsetHeight : 0;
-        const stackHeight = ameHeight + (lastfmWindow ? LASTFM_GAP + lastfmHeight : 0);
+        const musicHeight = musicWindow ? musicWindow.offsetHeight : 0;
+        const stackHeight = ameHeight + (musicWindow ? MUSIC_GAP + musicHeight : 0);
         const bottomLimit = window.innerHeight - taskbarHeight - EDGE_MARGIN;
         const neededTop = bottomLimit - stackHeight;
         const ameTop = Math.max(containerRect.top, Math.min(defaultTop, neededTop));
@@ -179,7 +179,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
 
-    if (lastfmWindow && ameWindow && !lastfmWindow.classList.contains('win-user-positioned')) {
+    if (musicWindow && ameWindow && !musicWindow.classList.contains('win-user-positioned')) {
       if (fits) {
         // ame-window bobs via a continuous transform animation, so its live
         // getBoundingClientRect() top/bottom reflect whatever phase that
@@ -188,13 +188,13 @@ document.addEventListener('DOMContentLoaded', () => {
         // transform is Y-only, so left/width from the live rect are safe).
         const ameRect = ameWindow.getBoundingClientRect();
         const ameBottom = parseFloat(ameWindow.style.top) + ameWindow.offsetHeight;
-        lastfmWindow.style.width = `${ameRect.width}px`;
-        lastfmWindow.style.left = `${ameRect.left}px`;
-        lastfmWindow.style.top = `${ameBottom + LASTFM_GAP}px`;
+        musicWindow.style.width = `${ameRect.width}px`;
+        musicWindow.style.left = `${ameRect.left}px`;
+        musicWindow.style.top = `${ameBottom + MUSIC_GAP}px`;
       } else {
-        lastfmWindow.style.width = '';
-        lastfmWindow.style.left = '';
-        lastfmWindow.style.top = '';
+        musicWindow.style.width = '';
+        musicWindow.style.left = '';
+        musicWindow.style.top = '';
       }
     }
   };
@@ -211,14 +211,14 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ame.gif's vertical position now depends on the taskbar's real height and
-  // lastfm.exe's real (post-fetch) height, but this script (sidebar.js) runs
+  // ListenBrainz's real (post-fetch) height, but this script (sidebar.js) runs
   // and builds its own layout independently of windows.js (which builds the
-  // taskbar) and lastfm.js (which fetches the track list asynchronously) -
+  // taskbar) and listenbrainz.js (which fetches the track list asynchronously) -
   // both dispatch a custom event once they're actually done, so this can
   // re-run with accurate numbers instead of whatever was true at this exact
   // instant (same class of bug as the font-loading race above).
   window.addEventListener('taskbar:ready', updateNavLayout);
-  window.addEventListener('lastfm:loaded', updateNavLayout);
+  window.addEventListener('music:loaded', updateNavLayout);
 
   let resizeFrame;
   window.addEventListener('resize', () => {

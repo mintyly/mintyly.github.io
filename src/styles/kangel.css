@@ -11,8 +11,8 @@
   --shadow: #bcaee9;
   --scrollbar-track: #cfeaf9;
   /* The one shared width for every main-content window (welcome/portfolio/ctf
-     blog/writing/posts/writeups, and lastfm.exe once it joins that column on
-     mobile) - #container and lastfm.exe both reference this instead of each
+     blog/writing/posts/writeups, and ListenBrainz once it joins that column on
+     mobile) - #container and ListenBrainz both reference this instead of each
      re-declaring the same number, which is what let them drift apart before. */
   --window-max-width: 62.5rem;
   --font: 'CustomFont', 'Verdana', sans-serif;
@@ -125,7 +125,7 @@ html, * {
   50% { transform: translateY(-14px); }
 }
 
-@keyframes float-lastfm {
+@keyframes float-music {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-8px); }
 }
@@ -317,7 +317,7 @@ body.nav-collapsed #bonsai-window {
 
 /* Position (left/top/width) is set by sidebar.js to dock it directly beneath
    #ame-window, matching its width and left edge. */
-#lastfm-window {
+#music-window {
   position: fixed;
   box-sizing: border-box;
   background: var(--main-bg);
@@ -330,41 +330,41 @@ body.nav-collapsed #bonsai-window {
   box-shadow: 2px 2px 0 var(--shadow);
   /* Deliberately its own keyframes/duration/phase (not float-ame) so it bobs
      out of sync with #ame-window instead of moving in lockstep. */
-  animation: float-lastfm 4s ease-in-out infinite;
+  animation: float-music 4s ease-in-out infinite;
   animation-delay: -1.4s;
 }
 
-#lastfm-window:has(.hoverable-window:hover) {
+#music-window:has(.hoverable-window:hover) {
   background: var(--highlight);
 }
 
-#lastfm-window .content {
+#music-window .content {
   padding: 0.5rem;
 }
 
-.lastfm-track-list {
+.music-track-list {
   list-style: none;
   margin: 0;
   padding: 0;
   font-size: 0.9rem;
 }
 
-.lastfm-track {
+.music-track {
   padding: 0.3rem 0;
   border-bottom: 0.125rem solid var(--pinklight);
 }
 
-.lastfm-track:last-child {
+.music-track:last-child {
   border-bottom: none;
 }
 
-.lastfm-track-row {
+.music-track-row {
   display: flex;
   align-items: center;
   gap: 0.6rem;
 }
 
-.lastfm-now-playing-box {
+.music-now-playing-box {
   display: flex;
   flex-direction: column;
   gap: 0.4rem;
@@ -374,16 +374,16 @@ body.nav-collapsed #bonsai-window {
   border: 0.15rem solid var(--accent);
 }
 
-.lastfm-now-playing-box .lastfm-track-art {
+.music-now-playing-box .music-track-art {
   width: 3.5rem;
   height: 3.5rem;
 }
 
-.lastfm-now-playing-box .lastfm-track-title {
+.music-now-playing-box .music-track-title {
   font-size: 1.1rem;
 }
 
-#lastfm-window .lastfm-track-art {
+#music-window .music-track-art {
   width: 2.5rem;
   height: 2.5rem;
   margin: 0;
@@ -392,19 +392,27 @@ body.nav-collapsed #bonsai-window {
   border: 0.125rem solid var(--accent);
 }
 
-.lastfm-track-info {
+#music-window span.music-track-art {
+  display: grid;
+  place-items: center;
+  background: #ccc;
+  color: #555;
+  font: 1rem/1 monospace;
+}
+
+.music-track-info {
   min-width: 0;
 }
 
-.lastfm-track-title {
+.music-track-title {
   color: var(--accent);
 }
 
-.lastfm-track-artist {
+.music-track-artist {
   color: var(--text-color);
 }
 
-.lastfm-fallback {
+.music-fallback {
   display: flex;
   flex-direction: column;
   gap: 0.45rem;
@@ -412,18 +420,18 @@ body.nav-collapsed #bonsai-window {
   line-height: 1.35;
 }
 
-.lastfm-fallback-link {
+.music-fallback-link {
   align-self: flex-start;
   color: var(--accent);
 }
 
-/* Now sits outside/above .lastfm-now-playing-box, not inside its padding. */
-.lastfm-now-playing {
+/* Now sits outside/above .music-now-playing-box, not inside its padding. */
+.music-now-playing {
   display: inline-block;
   margin-bottom: 0.3rem;
 }
 
-body.nav-collapsed #lastfm-window {
+body.nav-collapsed #music-window {
   animation: none;
   opacity: 0;
   pointer-events: none;
@@ -1128,7 +1136,7 @@ body.nav-collapsed .tag-row {
 }
 
 /* body becomes the shared layout parent for every top-level window on the
-   page (the taskbar is position:fixed and doesn't participate) so lastfm.exe
+   page (the taskbar is position:fixed and doesn't participate) so ListenBrainz
    can be reordered after the main window(s) via `order`, without touching any
    component's actual markup. A single flex column (not a 2-column grid) is
    deliberate: nothing needs to sit side-by-side anymore now that ame.gif is
@@ -1138,7 +1146,7 @@ body.nav-collapsed .tag-row {
    #container:has(+ #container) is welcome.txt specifically (only true when a
    second #container - portfolio.txt - follows it); #container + #container is
    that second one. On pages with only one main window, neither selector
-   matches, so it just keeps the default order (1) and lastfm.exe (order 3)
+   matches, so it just keeps the default order (1) and ListenBrainz (order 3)
    falls in beneath it. */
 body.nav-collapsed {
   display: flex;
@@ -1164,7 +1172,7 @@ body.nav-collapsed #container {
 }
 
 body.nav-collapsed :where(#container) ~ #container {
-  /* Keep later content windows after welcome and before last.fm. */
+  /* Keep later content windows after welcome and before ListenBrainz. */
   order: 2;
 }
 
@@ -1197,7 +1205,7 @@ body.nav-collapsed .taskbar-btn-bonsai {
   display: none;
 }
 
-body.nav-collapsed #lastfm-window {
+body.nav-collapsed #music-window {
   order: 3;
   /* !important so a drag done back on desktop (which leaves inline
      position:fixed/left/top/margin on the element) can't pull it out of the
@@ -1207,7 +1215,7 @@ body.nav-collapsed #lastfm-window {
   pointer-events: auto !important;
   animation: none !important;
   /* #container has its own extra 0.625rem padding layer around the visible
-     bordered box (#container2) that lastfm.exe doesn't have - matching just
+     bordered box (#container2) that ListenBrainz doesn't have - matching just
      #container's outer max-width left its VISIBLE border 2x0.625rem wider
      than welcome.txt/portfolio.txt's, because a flex item's width:auto just
      stretches to fill the full cross-axis by default (max-width alone never
@@ -1221,8 +1229,8 @@ body.nav-collapsed #lastfm-window {
 /* Dragging is disabled in the collapsed layout (windows.js bails on
    pointerdown), so drop the grab cursor and give the browser back its normal
    touch gestures - touch-action:none on .title-bar would otherwise swallow
-   scroll swipes that happen to start on lastfm.exe's title bar. */
-body.nav-collapsed #lastfm-window .title-bar {
+   scroll swipes that happen to start on ListenBrainz's title bar. */
+body.nav-collapsed #music-window .title-bar {
   cursor: default;
   touch-action: auto;
 }

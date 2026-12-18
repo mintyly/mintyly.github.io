@@ -5,7 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function findFrame(win) {
     const parent = win.parentElement;
-    if (parent && (parent.id === 'side-navbar' || parent.id === 'ame-window' || parent.id === 'lastfm-window' || parent.id === 'tip-window' || parent.id === 'bonsai-window')) {
+    if (parent && (parent.id === 'side-navbar' || parent.id === 'ame-window' || parent.id === 'music-window' || parent.id === 'tip-window' || parent.id === 'bonsai-window')) {
       return { frame: parent, mode: 'fixed' };
     }
     const grandparent = parent && parent.parentElement;
@@ -27,7 +27,7 @@ document.addEventListener('DOMContentLoaded', () => {
       title: titleEl ? titleEl.textContent.trim() : 'window',
       // Every #container-wrapped "main page" window (welcome/portfolio/ctf
       // blog/writing/individual posts/writeups - one per page) is pinned, plus
-      // the navbar. ame.gif and lastfm.exe ('fixed' mode) stay closeable.
+      // the navbar. ame.gif and ListenBrainz ('fixed' mode) stay closeable.
       pinned: mode === 'flow' || Boolean(win.closest('#side-navbar')),
     };
   });
@@ -245,7 +245,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     titleBar.addEventListener('pointerdown', (e) => {
       if (e.target.closest('.window-controls')) return;
-      // In the collapsed/mobile layout every remaining window (lastfm.exe) is
+      // In the collapsed/mobile layout every remaining window (ListenBrainz) is
       // static flow content stacked under the main column - dragging would
       // set inline position:fixed and rip it out of that flow.
       if (document.body.classList.contains('nav-collapsed')) return;
