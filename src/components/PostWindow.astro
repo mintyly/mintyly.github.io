@@ -57,6 +57,22 @@ const { title, date } = Astro.props;
     }
   }
 
+  .post-article :global(blockquote) {
+    margin: 1.25rem 0;
+    padding: 0.75rem 1rem;
+    border-inline-start: 4px solid var(--accent);
+    background: color-mix(in srgb, var(--accent) 8%, transparent);
+    font-style: italic;
+  }
+
+  .post-article :global(blockquote > :first-child) {
+    margin-top: 0;
+  }
+
+  .post-article :global(blockquote > :last-child) {
+    margin-bottom: 0;
+  }
+
   .post-article :global(table) {
     width: 100%;
     border-collapse: collapse;

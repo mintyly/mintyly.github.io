@@ -3,7 +3,7 @@ title: "I Thought I’d Smurf NUS InfoSec"
 date: "2026-12-22"
 cover: "/images/np-to-nus-in-violet.png"
 coverAlt: "A violet doodle of a graduate standing under NP, with an arrow pointing to a figure lying flat under NUS."
-description: "I went from winning CTFs at Ngee Ann Poly to crying in a lecture hall at NUS. Here’s what I’m taking with me when I go back to InfoSec after my LOA."
+description: "Some thoughts on going from NP to NUS, severely overestimating my own abilities and taking an LOA."
 ---
 
 When I first entered NUS, I thought I was the shit. I had graduated from NP’s cybersecurity diploma with a GPA of 3.84/4, was a Singtel scholar and had a pretty decent collection of CTF wins and experiences under my belt. Considering that I’d spent the last couple of years doing cybersecurity while most of my peers were studying for their A-Levels, I figured I was going into a game I’d already played with significantly better gear than everyone else. I was fully expecting to feel the wind running through my hair as I effortlessly smurfed the cohort.
