@@ -1,5 +1,6 @@
 ---
 import pfp from '../assets/pfp.jpeg';
+import { Image } from 'astro:assets';
 import '../styles/kangel.css';
 import Greeting from '../components/Greeting.astro';
 import { getEntry, render } from 'astro:content';
@@ -24,7 +25,7 @@ const { Content } = await render(welcomeEntry);
 
       <div class="content">
         <div class="intro-flex">
-          <img src={pfp.src} alt="Profile picture" class="pfp" />
+          <Image src={pfp} width={320} alt="Profile picture" class="pfp" loading="eager" />
           <div>
             <h1><Greeting /></h1>
             <ul>

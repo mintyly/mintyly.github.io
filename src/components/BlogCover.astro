@@ -2,12 +2,17 @@
 interface Props {
   src?: string;
   alt?: string;
+  preview?: boolean;
 }
-const { src = '/images/blog-placeholder.svg', alt = '' } = Astro.props;
+const { src = '/images/blog-placeholder.svg', alt = '', preview } = Astro.props;
+const previews: Record<string, string> = {
+  '/images/np-to-nus-in-violet.png': '/images/np-to-nus-in-violet-preview.webp',
+  '/images/standcon-2026-sombra-pink.png': '/images/standcon-2026-sombra-pink-preview.webp',
+};
 ---
 
 <div class="blog-cover-frame">
-  <img class="blog-cover" src={src} alt={alt} width="960" height="540" loading="lazy" decoding="async" />
+  <img class="blog-cover" src={preview ? previews[src] ?? src : src} alt={alt} width="960" height="540" loading="lazy" decoding="async" />
 </div>
 
 <style>

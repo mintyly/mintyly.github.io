@@ -39,7 +39,7 @@ const posts = (await getCollection('blog')).sort(
               {posts.map(post => (
                 <li class="post-entry">
                   <a class="post-thumbnail" href={`/blog/${post.id}/`} aria-label={`Read ${post.data.title}`}>
-                    <BlogCover src={post.data.cover} alt={post.data.coverAlt} />
+                    <BlogCover src={post.data.cover} alt={post.data.coverAlt} preview />
                   </a>
                   <div class="post-details">
                     <a href={`/blog/${post.id}/`}>{post.data.title}</a>
