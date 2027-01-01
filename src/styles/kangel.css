@@ -1243,6 +1243,12 @@ body::after {
   white-space: normal;
 }
 
+.welcome-contact .contact-links img {
+  margin: 0;
+  border: 0;
+  box-shadow: 2px 2px 0 var(--shadow);
+}
+
 .welcome-contact .contact-links a {
   display: inline-flex;
   align-items: center;
