@@ -17,7 +17,7 @@ const blog = defineCollection({
 const writing = defineCollection({
   schema: z.object({
     title: z.string(),
-    date: z.string(),
+    date: z.string().optional(),
     spatial: z.boolean().optional(),
   }),
 });

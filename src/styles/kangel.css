@@ -117,26 +117,6 @@ html, * {
   opacity: 1;
 }
 
-.intro-flex {
-  display: flex;
-  align-items: flex-start;
-  gap: 1rem;
-  margin-bottom: 1rem;
-}
-
-.intro-flex p {
-  margin: 0;
-  padding: 0;
-}
-
-.pfp {
-  width: 160px;
-  height: 160px;
-  border-radius: 0%;
-  object-fit: cover;
-  border: 2px solid var(--accent);
-}
-
 @keyframes float-ame {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-14px); }
@@ -936,7 +916,7 @@ body {
   font-family: var(--font);
 }
 
-.content img:not(.pfp) {
+.content img {
   display: block;
   max-width: 100%;
   height: auto;
@@ -1090,17 +1070,6 @@ body.nav-collapsed .welcome-body > .welcome-contact {
   order: -1;
 }
 
-body.nav-collapsed .intro-flex {
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-}
-
-body.nav-collapsed .pfp {
-  width: 100px;
-  height: 100px;
-}
-
 body.nav-collapsed .greeting {
   font-size: 2rem;
 }
@@ -1113,10 +1082,6 @@ body.nav-collapsed ul {
   font-size: 0.95rem;
   padding-left: 0;
   list-style-position: inside;
-  /* .intro-flex forces text-align:center above for the column layout, which
-     cascades down and centers welcome.txt's role list too - override it
-     back to left. (Other lists on the site aren't inside a centered
-     ancestor, so this is a no-op for them.) */
   text-align: left;
 }
 
@@ -1304,4 +1269,22 @@ body::after {
   width: 1.2rem;
   height: 1.2rem;
   flex: none;
+}
+
+.profile-intro {
+  display: grid;
+  grid-template-columns: min(30%, 220px) 1fr;
+  align-items: center;
+  gap: 1.5rem;
+}
+.content .profile-intro img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  margin: 0;
+  box-shadow: 4px 4px var(--shadow);
+}
+@media (max-width: 600px) {
+  .profile-intro { grid-template-columns: 1fr; gap: 1rem; }
+  .content .profile-intro img { width: min(60%, 190px); justify-self: center; }
 }

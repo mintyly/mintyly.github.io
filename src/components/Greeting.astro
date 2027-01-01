@@ -24,12 +24,6 @@ const initialGreeting = greetings[Math.floor(Math.random() * greetings.length)];
       probe.textContent = greeting;
       return probe.getBoundingClientRect().width;
     }));
-    const intro = el.closest('.intro-flex');
-    if (intro) {
-      const gap = parseFloat(getComputedStyle(intro).columnGap) || 0;
-      const available = intro.clientWidth - Math.max(nameWidth, wordWidth) - gap - 2;
-      intro.style.setProperty('--profile-size', `${document.body.classList.contains('nav-collapsed') ? Math.max(0, Math.min(160, Math.floor(available))) : 160}px`);
-    }
     const spacing = parseFloat(getComputedStyle(el).fontSize) * 0.25;
     el.classList.toggle('greeting-stacked', wordWidth + nameWidth + spacing + 2 > heading.clientWidth);
     probe.remove();

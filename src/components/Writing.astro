@@ -3,6 +3,13 @@ import { getCollection } from 'astro:content';
 import '../styles/kangel.css';
 import DirectoryLinks from './DirectoryLinks.astro';
 const posts = await getCollection('writing');
+function dateKey(date?: string) {
+  // Some older entries use single-digit months and days.
+  if (!date) return 0;
+  const [year, month, day] = date.split('-').map(Number);
+  return year * 10000 + month * 100 + day;
+}
+posts.sort((a, b) => dateKey(b.data.date) - dateKey(a.data.date));
 ---
 
 <div id="container">
@@ -27,7 +34,7 @@ const posts = await getCollection('writing');
             {posts.map(post => (
               <li>
                 <a href={`/writing/${post.slug}/`}>{post.data.title}</a>
-                <span> — {post.data.date}</span>
+                {post.data.date && <span> — {post.data.date}</span>}
               </li>
             ))}
           </ul>

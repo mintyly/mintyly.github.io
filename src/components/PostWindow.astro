@@ -1,7 +1,7 @@
 ---
 import DirectoryLinks from './DirectoryLinks.astro';
-interface Props { title: string; date?: string; }
-const { title, date } = Astro.props;
+interface Props { title: string; date?: string; showByline?: boolean; }
+const { title, date, showByline = true } = Astro.props;
 ---
 
 <div id="container">
@@ -20,7 +20,7 @@ const { title, date } = Astro.props;
         <article class="post-article">
           <h1>{title}</h1>
           <DirectoryLinks />
-          <p>By <a href="/" rel="author">June Ong</a>{date && <> · <time datetime={date}>{date}</time></>}</p>
+          {showByline && <p>By <a href="/" rel="author">June Ong</a>{date && <> · <time datetime={date}>{date}</time></>}</p>}
           <slot />
         </article>
       </main>

@@ -1,0 +1,102 @@
+---
+import { Image } from 'astro:assets';
+import portrait from '../assets/june-portrait.jpg';
+import bastion from '../assets/bastion.png';
+import talk from '../assets/standcon-talk.png';
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import AmeWindow from '../components/AmeWindow.astro';
+import ListenBrainzWindow from '../components/ListenBrainzWindow.astro';
+import TipWindow from '../components/TipWindow.astro';
+import BonsaiWindow from '../components/BonsaiWindow.astro';
+import PostWindow from '../components/PostWindow.astro';
+---
+
+<Layout title="About me | June Ong" description="Hi, I’m June Ong, aka mintyly. I study InfoSec at NUS, write CTF challenges and occasionally write poems and short stories.">
+  <Navbar />
+  <AmeWindow />
+  <ListenBrainzWindow />
+  <TipWindow />
+  <BonsaiWindow />
+  <PostWindow title="about me" showByline={false}>
+    <div class="profile-intro">
+      <Image src={portrait} width={440} alt="June Ong wearing round glasses" loading="eager" />
+      <div>
+        <h2>Heya, I'm June!</h2>
+        <p>You might know me as <a href="https://github.com/mintyly">mintyly</a>. I'm studying Information Security at NUS and I'm the Head of PR at YBN. If you're looking for the version of this page where I shill myself for future employers, <a href="/#work-experience">here you go</a>.</p>
+
+        <p>I like making things. I think half the fun of making something is getting to go “wait look at this” and showing it to whichever one of my friends happens to be online at the time.</p>
+
+        <p>That's kinda what this website is for too.</p>
+      </div>
+    </div>
+
+    <p>I really like computers. Enough to have run my own little PC shop on Carousell for a bit and worked at a few desktop and phone repair chains. I'm also into audio, mechanical keyboards and various games (mostly Overwatch and Deadlock). Somewhere along the way I also became the VP of NUS Riichi Club (under NUS IGC).</p>
+
+    <h2>How I got here</h2>
+    <p>One day, a friend of mine introduced me to the crack cocaine that was CTFs and I've been stuck in cybersecurity ever since.</p>
+
+    <p>Never really liked school but I really loved working with computers. I remember thinking that if I got good enough at cyber I could get away with not having to study.</p>
+
+    <p>Anyways, I'm studying cybersecurity.</p>
+
+    <p>In 2020, I played in YCEP (CSA-sponsored CTFs for youths). In 2024, I got to <a href="/ctfblog/#created">write challenges</a> for the very competition that got me into all of this. I think that's pretty cool.</p>
+
+    <h2>Things I'm proud of</h2>
+    <p>I <a href="/blog/how-overwatch-landed-me-a-security-conference-talk-on-autonomous-red-teaming-agents/">presented at STANDCON 2026</a> and named the harness I was talking about after Sombra, the stereotypical Latinx hacker from Overwatch.</p>
+
+    <p>I also named my plant after Bastion.</p>
+
+    <div class="photo-pair">
+      <figure>
+        <Image src={bastion} width={720} alt="Bastion, my round-leaved plant in a red pot by the window" loading="lazy" />
+        <figcaption>Bastion the plant</figcaption>
+      </figure>
+
+      <figure>
+        <Image src={talk} width={1100} alt="June speaking at a lectern beside her How to Train Your Mythos title slide" loading="lazy" />
+        <figcaption>How to Train Your Mythos · STANDCON 2026</figcaption>
+      </figure>
+    </div>
+
+    <figure>
+      <video controls playsinline preload="none" poster="/images/roadhog.webp" width="1280" height="720" aria-label="Three Roadhog eliminations in Overwatch">
+        <source src="/video/roadhog.mp4" type="video/mp4" />
+        <a href="/video/roadhog.mp4">Watch the Overwatch clip</a>
+      </video>
+      <figcaption>yes i play roadhog fight me</figcaption>
+    </figure>
+
+    <h2>I also write sometimes</h2>
+    <p>I used to write a lot more than I do now. Mostly <a href="/writing/">poems and short stories</a>, though there's also a visual novel somewhere in the works that I swear I'll finish one day.</p>
+
+    <p>Writing's always been something very dear to me and I think I miss being the kind of person who'd sit down and write something just because she felt like it, so I'm trying to do that more often.</p>
+
+    <h2>Say hi</h2>
+    <p>Drop me an email at <a href="mailto:contact@june.ong">contact@june.ong</a>. Tell me about something you're working on, something you've been obsessing over lately or just send me pictures of your dog or cat.</p>
+
+    <p>I'd love to see 'em.</p>
+  </PostWindow>
+</Layout>
+
+<style>
+  figure { margin: 1.5rem auto; max-width: 48rem; }
+  .photo-pair {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 1rem;
+    max-width: 48rem;
+    margin: 1.5rem auto;
+  }
+  .photo-pair figure { width: 100%; margin: 0; }
+  .photo-pair figure :global(img) { margin: 0; }
+  @media (max-width: 600px) {
+    .photo-pair { grid-template-columns: 1fr; }
+    .photo-pair figure:first-child { max-width: 22rem; justify-self: center; }
+  }
+  figure :global(img), figure video { display: block; width: 100%; height: auto; }
+  figure video { border: 2px solid var(--accent); }
+  figcaption { text-align: center; margin-top: 0.5rem; color: var(--accent); }
+  .profile-intro h2 { margin-top: 0; }
+  .profile-intro p { margin-bottom: 0; }
+</style>
